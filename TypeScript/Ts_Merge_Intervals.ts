@@ -1,23 +1,34 @@
 function merge(intervals: number[][]): number[][] {
-  const mapping = new Map<number, number[]>();
-  for (let i: number = 0; i < intervals.length; i++) {
-    mapping.set(i, intervals[i]);
-  }
-  const last: number[][] = [];
-  if (mapping == undefined) return last;
-  last.push(mapping.get(0)!);
-//   console.log("--->", it);
-  for (const [key, interval] of mapping) {
-    console.log(interval);
+  if (intervals.length === 0) return [];
+
+  intervals.sort((a, b) => a[0] - b[0]);
+
+  const merged: number[][] = [[intervals[0][0], intervals[0][1]]];
+
+  for (let i = 1; i < intervals.length; i++) {
+    const current = intervals[i];
+    const prev = merged[merged.length - 1];
+
+    if (current[0] <= prev[1]) {
+      prev[1] = Math.max(prev[1], current[1]);
+    } else {
+      merged.push([current[0], current[1]]);
+    }
   }
 
-  return intervals;
+  return merged;
 }
 
+// const intervals: number[][] = [
+//   [1, 3],
+//   [2, 6],
+//   [8, 10],
+//   [15, 18],
+// ];
+
 const intervals: number[][] = [
-  [1, 3],
-  [2, 6],
-  [8, 10],
-  [15, 18],
+  [4, 7],
+  [1, 4],
 ];
-merge(intervals);
+
+console.log(merge(intervals));
